@@ -1,0 +1,337 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="HoaTuoiShop.SiteMaster" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- FontAwesome (icon) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+   <link href="~/Styles/Site.css" rel="stylesheet" runat="server" />
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+    <!-- Thanh hotline -->
+    <div class="bg-pink text-white py-1" style="background-color:#e75480;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fa-solid fa-phone"></i> Hotline: 0363 230 631
+                &nbsp;&nbsp;
+                <i class="fa-regular fa-clock"></i> Giờ làm việc: T2 - T7 từ 6h30 đến 17h00
+            </div>
+
+           <div class="user-links">
+            <!-- Đăng nhập -->
+            <asp:HyperLink ID="lnkLogin" runat="server" NavigateUrl="~/Login.aspx" CssClass="user-link">
+                <i class="fa-solid fa-user"></i> Đăng nhập
+            </asp:HyperLink>
+
+            <!-- Đăng ký -->
+            <asp:HyperLink ID="lnkLogout" runat="server" NavigateUrl="~/Logout.aspx" CssClass="user-link">
+                <i class="fa-solid fa-user-plus"></i> Đăng Ký
+            </asp:HyperLink>
+
+            <!-- Placeholder để code-behind chèn HTML cho User/Logout -->
+            <div id="userLinks" runat="server" class="user-links"></div>
+        </div>
+
+
+
+        </div>
+    </div>
+
+    <!-- Logo + Search + Giỏ hàng -->
+   <div class="bg-white py-3 border-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- Logo -->
+            <a href="Default.aspx" class="text-pink text-decoration-none" style="color:#e75480 !important;">
+            <h3 class="m-0"> <i class='bx bxs-spa bx-spin bx-rotate-90 me-2 '></i> Hoa Tươi Huyền Anh </h3>
+        </a>
+            <!-- Tìm kiếm -->
+            <div class="search-container">
+                <!-- Dropdown chọn danh mục -->
+                <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-select rounded-start">
+                    <asp:ListItem Text="Tất cả" Value="0"></asp:ListItem>
+                    <asp:ListItem Text="Hoa tươi cao cấp" Value="1"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Bó" Value="2"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Hộp" Value="3"></asp:ListItem>
+                    <asp:ListItem Text="Hoa sinh nhật" Value="4"></asp:ListItem>
+                    <asp:ListItem Text="Hoa khai trương" Value="5"></asp:ListItem>
+                    <asp:ListItem Text="Hoa chúc mừng" Value="6"></asp:ListItem>
+                    <asp:ListItem Text="Chậu Hoa Lan Hồ Điệp" Value="7"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Chia Buồn" Value="8"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Hộp Gỗ" Value="9"></asp:ListItem>
+                    <asp:ListItem Text="Giỏ Trái Cây" Value="10"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Sen Đá" Value="11"></asp:ListItem>
+                    <asp:ListItem Text="Hoa Cưới" Value="12"></asp:ListItem>
+                </asp:DropDownList>
+
+                <!-- Ô nhập từ khóa -->
+                <asp:TextBox ID="txtSearch" runat="server" 
+                    CssClass="form-control" placeholder="Tìm kiếm sản phẩm..." Height="39px" />
+
+                <!-- Nút tìm kiếm -->
+                <asp:Button ID="btnSearch" runat="server" Text="🔍"
+                    CssClass="btn" BackColor="#e75480" ForeColor="White" OnClick="btnSearch_Click" />
+                 </div>
+
+            <!-- Giỏ hàng -->
+                   <div class="cart-icon">
+                    <a href="Cart.aspx" class="text-pink fs-4" style="color:#e75480 !important;">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        (<asp:Label ID="lblCartCount" runat="server" Text="0"></asp:Label>)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    <!-- Menu điều hướng -->
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color:#e75480;">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuMain">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li>
+                            <asp:HyperLink ID="Home" runat="server" NavigateUrl="~/Default.aspx" CssClass="nav-link">Trang chủ</asp:HyperLink>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Khuyến Mãi </a>
+                            <ul class="dropdown-menu">
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Tất Cả Khuyến Mãi </a></li>
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Combo Tiết Kiệm </a></li>
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Sản Phẩm Giảm Giá </a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Sản Phẩm</a>
+                            <ul class="dropdown-menu">
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Tất Cả Sản Phẩm </a></li>
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Sản Phẩm Nổi Bật </a></li>
+                                <li class="list-group-item"><a href="#" class="text-dark text-decoration-none"> Sản Phẩm Mới </a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <asp:HyperLink ID="GioiThieu" runat="server" NavigateUrl="~/About.aspx" CssClass="nav-link" Text="Giới Thiệu" />
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="TinTuc" runat="server" NavigateUrl="~/TinTuc.aspx" CssClass="nav-link" Text="Tin Tức" />
+                        </li>
+                        <li>
+                            <asp:HyperLink ID="LienHe" runat="server" NavigateUrl="~/Contact.aspx" CssClass="nav-link" Text="Liên Hệ" />
+                        </li>
+
+                        <!-- Menu dành riêng cho Admin -->
+                        <asp:PlaceHolder ID="phAdminMenu" runat="server" Visible="false">
+                            <li>
+                                <asp:HyperLink ID="ProductList" runat="server" NavigateUrl="~/ProductList.aspx" CssClass="nav-link">
+                                    Quản Lý Sản Phẩm
+                                </asp:HyperLink>
+                            </li>
+                        </asp:PlaceHolder>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+<!-- Menu + Sản phẩm -->
+<div class="container mt-4">
+    <div class="row">
+
+        <!-- DANH MỤC BÊN TRÁI -->
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-header text-white fw-bold" style="background-color:#e75480;">
+                        DANH MỤC
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 1 })" class="text-dark text-decoration-none">Hoa tươi cao cấp</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 2 })" class="text-dark text-decoration-none">Hoa Bó</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 3 })" class="text-dark text-decoration-none">Hoa Hộp</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 4 })" class="text-dark text-decoration-none">Hoa Sinh Nhật</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 5 })" class="text-dark text-decoration-none">Hoa Khai Trương</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 6 })" class="text-dark text-decoration-none">Hoa Chúc Mừng</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 7 })" class="text-dark text-decoration-none">Chậu Hoa Lan Hồ Điệp</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 8 })" class="text-dark text-decoration-none">Hoa Chia Buồn</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 9 })" class="text-dark text-decoration-none">Hoa Hộp Gỗ</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 10 })" class="text-dark text-decoration-none">Giỏ Trái Cây</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 11 })" class="text-dark text-decoration-none">Hoa Sen Đá</a></li>
+                        <li class="list-group-item"><a href="@Url.Action("DanhMuc", "SanPham", new { idLoai = 12 })" class="text-dark text-decoration-none">Hoa Cưới</a></li>
+                    </ul>
+                </div>
+            </div>
+
+
+       <!-- DANH SÁCH SẢN PHẨM BÊN PHẢI -->
+            <div class="col-md-9">
+
+            <!-- Banner quảng cáo  -->
+                <div id="bannerCarousel" class="carousel slide mb-3" data-bs-ride="carousel" data-bs-interval="20000">
+                    <div class="carousel-inner">
+
+                    <!-- Slide 1: video -->                     
+                    <div class="carousel-item active text-center">
+                        <video class="d-block mx-auto rounded custom-video" autoplay muted loop>
+                            <source src="<%= ResolveUrl("~/img/video2.mp4") %>" type="video/mp4" />
+                        </video>
+                    </div>
+
+
+                    <!-- Slide 2: video -->
+                    <div class="carousel-item text-center">
+                        <video class="d-block mx-auto rounded custom-video" autoplay muted loop>
+                            <source src="<%= ResolveUrl("~/img/video1.mp4") %>" type="video/mp4" />
+                        </video>
+                    </div>
+
+                    <div class="carousel-item text-center">
+                        <video class="d-block mx-auto rounded custom-video" autoplay muted loop>
+                            <source src="<%= ResolveUrl("~/img/video3.mp4") %>" type="video/mp4" />
+                        </video>
+                    </div>
+
+                        <div class="carousel-item text-center">
+                            <video class="d-block mx-auto rounded custom-video" autoplay muted loop>
+                                <source src="<%= ResolveUrl("~/img/video4.mp4") %>" type="video/mp4" />
+                            </video>
+                        </div>
+
+                        <div class="carousel-item text-center">
+                            <video class="d-block mx-auto rounded custom-video" autoplay muted loop>
+                                <source src="<%= ResolveUrl("~/img/video5.mp4") %>" type="video/mp4" />
+                            </video>
+                        </div>
+
+                    
+                </div>
+
+                <!-- Mũi tên điều hướng -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Trước</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Tiếp</span>
+                </button>
+            </div>
+
+
+                <!-- Sort options -->
+                <div class="d-flex justify-content-between align-items-center mb-3 p-2 border rounded bg-light">
+                    <div>
+                        Hiển thị tất cả <strong id="product-count"></strong> sản phẩm
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <label for="sort" class="me-2 mb-0">Sắp xếp:</label>
+                        <select id="sort" class="form-select form-select-sm w-auto">
+                            <option value="default">Mặc định</option>
+                            <option value="price-asc">Giá tăng dần</option>
+                            <option value="price-desc">Giá giảm dần</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+       <!-- Nội dung từng trang -->
+        <main class="container my-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <!-- footer -->
+        <footer style="background-color:#e75480;">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3> Hoa Tươi Online </h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 154A Hà Huy Giáp, P.Thạnh Lộc, Q.12, TP. HCM</p>
+                        <p><i class="fas fa-phone"></i> 0363 230 631</p>
+                        <p><i class="fas fa-clock"></i> Thứ 2 - Chủ nhật: 6:00 - 17:00</p>
+                        <p><i class="fas fa-envelope"></i> vohuyenanh2005@gmail.com</p>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a> 
+
+                    </div>
+                </div>
+
+               <div class="footer-section">
+                    <h3>DANH MỤC SẢN PHẨM</h3>
+                    <ul>
+                        <li><a href="#">Hoa tươi cao cấp</a></li>
+                        <li "><a href="#"> Hoa Bó</a></li>
+
+                        <li><a href="#" > Hoa Sinh Nhật</a></li>
+                        <li><a href="#" > Hoa khai Trương</a></li>
+                        <li><a href="#"> Hoa Chúc Mừng</a></li>
+
+                        <li ><a href="#" > Chậu Hoa Lan Hồ Điệp </a></li>
+
+
+                        <li><a href="sanphamgiamgia.aspx">Sản phẩm giảm giá hôm nay</a></li>
+                        <li><a href="voucher.aspx">Voucher hấp dẫn</a></li>
+                        <li><a href="lienhe.aspx">Liên hệ với chúng tôi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>HỖ TRỢ KHÁCH HÀNG</h3>
+                    <ul>
+
+                        <li><a href="cauhoi.aspx">Câu hỏi thường gặp</a></li>
+                        <li><a href="khachhang.aspx">Khách hàng thân thiết</a></li>
+                        <li><a href="doitra.aspx">Chính sách đổi trả hàng</a></li>
+                        <li><a href="giaohang.aspx">Chính sách giao hàng</a></li>
+                        <li><a href="congtacvien.aspx">Chính sách cho công tác viên</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="footer-section">
+                    <h3>VỀ HOA TƯƠI HUYỀN ANH</h3>
+                    <ul>
+                        <li><a href="gioithieu.aspx">Giới thiệu</a></li>
+                        <li><a href="tamnhin.aspx">Tầm nhìn và Sứ mệnh</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                © 2025 Hoa Tươi Huyền Anh
+            </div>
+        </footer>
+
+
+
+    </form>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
